@@ -1,0 +1,29 @@
+/* Nestrise legal pages. Neutral warm light palette (the P03 design system is not approved yet, so no brand tokens are used; once it is,
+   swap the :root values for the approved colour tokens only: no shadows, no textures). System fonts only, nothing is downloaded.
+   Contrast (WCAG): fg/card 12.9:1, fg/bg 12.0:1, muted/card 7.0:1, link/card 11.8:1, pillfg/pill 9.9:1. */
+:root { --bg:#F6F1E9; --fg:#2B2723; --muted:#5C544B; --link:#1F4E79; --card:#FFFCF7; --rule:#D8CCBA; --head:#2B2723;
+  --focus:#1F4E79; --pill:#E9D9B8; --pillfg:#2B2723; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; overflow-wrap:anywhere; }
+main { max-width: 780px; margin: 0 auto; padding: 36px 16px 64px; }
+header { margin-bottom: 24px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; font-weight: 700; color: var(--head); }
+h2 { font-size: 20px; line-height: 1.35; margin: 32px 0 8px; color: var(--head); border-bottom: 2px solid var(--rule); padding-bottom: 4px; font-weight: 650; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 17px; margin: 22px 0 4px; }
+.muted { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px 22px; }
+ul { padding-inline-start: 22px; }
+li { margin: 4px 0; }
+.langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.langs a { display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--card); text-decoration: none; font-size: 14px; font-weight: 600; min-height: 32px; color: var(--fg); }
+.langs a[aria-current] { background: var(--pill); border-color: var(--pill); color: var(--pillfg); }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { inset-inline-start: 8px; top: 8px; background: var(--card); padding: 6px 10px; z-index: 5; }
+.chooser { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
+.chooser li { break-inside: avoid; }
+@media (max-width: 480px) { h1 { font-size: 24px; } .card { padding: 18px 16px; } .chooser { columns: 1; } }
